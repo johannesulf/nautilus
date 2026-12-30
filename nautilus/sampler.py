@@ -1203,19 +1203,17 @@ class Sampler:
 
         Returns
         -------
-        log_v_live : float
-            Estimate of the volume in the live set.
+        log_v_live : float or None
+            Estimate of the volume in the live set. None after the
+            exploration phase.
 
         """
-        if len(self.bounds) == 0:
+        if self.explored:
+            return None
+        elif len(self.bounds) == 0:
             return 0.0
         else:
-            if self._discard_exploration and self.explored:
-                start = self.shell_end_exp
-            else:
-                start = np.zeros(len(self.log_l), dtype=int)
-            log_l = np.concatenate(
-                [ll[s:] for ll, s in zip(self.log_l, start)])
+            log_l = np.concatenate(self.log_l)
             log_v = np.repeat(
                 self.shell_log_v - np.log(np.maximum(self.shell_n, 1)),
                 self.shell_n)

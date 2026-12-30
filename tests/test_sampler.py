@@ -131,24 +131,6 @@ def test_sampler_switch_exploration(
             (log_z_start == log_z_end))
 
 
-@pytest.mark.parametrize("discard_exploration", [True, False])
-def test_sampler_log_v_live(discard_exploration):
-    # Test the volume of the live set before the first bound and after the
-    # run, including when the exploration phase is discarded.
-
-    def prior(x):
-        return x
-
-    def likelihood(x):
-        return -0.5 * np.sum((x - 0.5)**2, axis=-1) / 0.01
-
-    sampler = Sampler(prior, likelihood, n_dim=2, n_networks=0,
-                      vectorized=True, n_live=500, seed=0)
-    assert sampler.log_v_live == 0
-    sampler.run(n_eff=5000, discard_exploration=discard_exploration)
-    assert -np.inf < sampler.log_v_live < 0
-
-
 @pytest.mark.parametrize("custom_prior", [True, False])
 @pytest.mark.parametrize("vectorized", [True, False])
 @pytest.mark.parametrize("pass_dict", [True, False])

@@ -9,7 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Using `n_batch=1` together with blobs now works and does not crash. (#81)
-- `Sampler.log_v_live` no longer crashes after the exploration phase has been discarded and returns 0, the log-volume of the unit cube, before the first bound is built. (#83)
 
 ## [1.0.6] - 2025-12-29
 
