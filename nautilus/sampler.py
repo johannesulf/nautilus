@@ -1203,12 +1203,15 @@ class Sampler:
 
         Returns
         -------
-        log_v_live : float
-            Estimate of the volume in the live set.
+        log_v_live : float or None
+            Estimate of the volume in the live set. None after the
+            exploration phase.
 
         """
-        if len(self.bounds) == 0:
-            return 1.0
+        if self.explored:
+            return None
+        elif len(self.bounds) == 0:
+            return 0.0
         else:
             log_l = np.concatenate(self.log_l)
             log_v = np.repeat(
